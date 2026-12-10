@@ -1,6 +1,7 @@
 import { query } from '@/lib/db';
 import { json } from '@/lib/auth';
 
+// Publik: hanya status & riwayat, tanpa data pribadi pelapor
 export const dynamic = 'force-dynamic';
 
 export async function GET(_req, { params }) {
