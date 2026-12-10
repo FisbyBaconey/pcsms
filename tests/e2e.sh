@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Uji integrasi API PCSMS. Prasyarat: `npm run build`, database sudah `npm run setup`.
 # Jalankan: bash tests/e2e.sh   (menjalankan server di port 3100 lalu mematikannya)
+# Ganti PGPASSWORD=postgres menjadi PGPASSWORD=kata_sandi_kamu
 set -u
 cd "$(dirname "$0")/.."
 export $(grep -v '^#' .env | xargs)
