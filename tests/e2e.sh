@@ -2,6 +2,7 @@
 # Uji integrasi API PCSMS. Prasyarat: `npm run build`, database sudah `npm run setup`.
 # Jalankan: bash tests/e2e.sh   (menjalankan server di port 3100 lalu mematikannya)
 # Ganti PGPASSWORD=postgres menjadi PGPASSWORD=kata_sandi_kamu
+
 set -u
 cd "$(dirname "$0")/.."
 export $(grep -v '^#' .env | xargs)
@@ -31,18 +32,20 @@ chk TC-08 "Akses API tanpa login" 401 $(code $B/api/pengaduan)
 login w2 warga2@pcsms.test >/dev/null; login ad admin@pcsms.test >/dev/null; login p1 petugas1@pcsms.test >/dev/null; login p2 petugas2@pcsms.test >/dev/null
 
 # gambar PNG valid minimal, file palsu, file besar, file teks
-printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89' > /tmp/ok.png
-printf 'MZ-ini-bukan-gambar' > /tmp/palsu.png
-head -c 2200000 /dev/urandom > /tmp/besar.png; printf '\x89PNG\r\n\x1a\n' | cat - /tmp/besar.png > /tmp/besar2.png
-printf 'halo' > /tmp/a.txt
+mkdir -p tests/.tmp
+mkdir -p tests/.tmp
+printf '\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15\xc4\x89' > tests/.tmp/ok.png
+printf 'MZ-ini-bukan-gambar' > tests/.tmp/palsu.png
+head -c 2200000 /dev/urandom > tests/.tmp/besar.png; printf '\x89PNG\r\n\x1a\n' | cat - tests/.tmp/besar.png > tests/.tmp/besar2.png
+printf 'halo' > tests/.tmp/a.txt
 F="-F judul=Pengaduan_uji_otomatis -F kategori_id=1 -F lokasi=Jl_Uji -F deskripsi=Deskripsi_pengaduan_uji_otomatis"
 chk TC-09 "Buat pengaduan tanpa berkas" 201 $(code -b $J/w1 $F $B/api/pengaduan)
 ID=$(sed -E 's/.*"id":([0-9]+).*/\1/' /tmp/body); KODE=$(sed -E 's/.*"kode_tiket":"([^"]+)".*/\1/' /tmp/body)
-chk TC-10 "Buat pengaduan dengan PNG valid" 201 $(code -b $J/w1 $F -F "berkas=@/tmp/ok.png;type=image/png" $B/api/pengaduan)
+chk TC-10 "Buat pengaduan dengan PNG valid" 201 $(code -b $J/w1 $F -F "berkas=@tests/.tmp/ok.png;type=image/png" $B/api/pengaduan)
 ID2=$(sed -E 's/.*"id":([0-9]+).*/\1/' /tmp/body)
-chk TC-11 "Tolak berkas dengan isi tidak sesuai tipe" 400 $(code -b $J/w1 $F -F "berkas=@/tmp/palsu.png;type=image/png" $B/api/pengaduan)
-chk TC-12 "Tolak tipe berkas tidak diizinkan" 400 $(code -b $J/w1 $F -F "berkas=@/tmp/a.txt;type=text/plain" $B/api/pengaduan)
-chk TC-13 "Tolak berkas > 2 MB" 400 $(code -b $J/w1 $F -F "berkas=@/tmp/besar2.png;type=image/png" $B/api/pengaduan)
+chk TC-11 "Tolak berkas dengan isi tidak sesuai tipe" 400 $(code -b $J/w1 $F -F "berkas=@tests/.tmp/palsu.png;type=image/png" $B/api/pengaduan)
+chk TC-12 "Tolak tipe berkas tidak diizinkan" 400 $(code -b $J/w1 $F -F "berkas=@tests/.tmp/a.txt;type=text/plain" $B/api/pengaduan)
+chk TC-13 "Tolak berkas > 2 MB" 400 $(code -b $J/w1 $F -F "berkas=@tests/.tmp/besar2.png;type=image/png" $B/api/pengaduan)
 chk TC-14 "Pengaduan tanpa judul ditolak" 400 $(code -b $J/w1 -F kategori_id=1 -F deskripsi=Deskripsi_cukup_panjang $B/api/pengaduan)
 chk TC-15 "Admin tidak boleh membuat pengaduan" 403 $(code -b $J/ad $F $B/api/pengaduan)
 chk TC-16 "Warga lain tidak boleh melihat detail" 403 $(code -b $J/w2 $B/api/pengaduan/$ID)
