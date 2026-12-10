@@ -1,0 +1,50 @@
+PASS TC-01 | Registrasi valid | harapan=201 aktual=201
+PASS TC-02 | Registrasi email duplikat | harapan=409 aktual=409
+PASS TC-03 | Registrasi kata sandi lemah | harapan=400 aktual=400
+PASS TC-04 | Registrasi publik tidak bisa menjadi admin | harapan=masyarakat aktual=masyarakat
+PASS TC-05 | Login valid | harapan=200 aktual=200
+PASS TC-06 | Login kata sandi salah | harapan=401 aktual=401
+PASS TC-07 | Penguncian setelah 5 login gagal | harapan=429 aktual=429
+PASS TC-08 | Akses API tanpa login | harapan=401 aktual=401
+PASS TC-09 | Buat pengaduan tanpa berkas | harapan=201 aktual=201
+PASS TC-10 | Buat pengaduan dengan PNG valid | harapan=201 aktual=201
+PASS TC-11 | Tolak berkas dengan isi tidak sesuai tipe | harapan=400 aktual=400
+PASS TC-12 | Tolak tipe berkas tidak diizinkan | harapan=400 aktual=400
+PASS TC-13 | Tolak berkas > 2 MB | harapan=400 aktual=400
+PASS TC-14 | Pengaduan tanpa judul ditolak | harapan=400 aktual=400
+PASS TC-15 | Admin tidak boleh membuat pengaduan | harapan=403 aktual=403
+PASS TC-16 | Warga lain tidak boleh melihat detail | harapan=403 aktual=403
+PASS TC-17 | Pelapor dapat mengakses lampiran sendiri | harapan=200 aktual=200
+PASS TC-18 | Warga lain tidak boleh mengakses lampiran | harapan=403 aktual=403
+PASS TC-19 | Warga tidak boleh mengubah status | harapan=403 aktual=403
+PASS TC-20 | Petugas belum ditugaskan tidak boleh mengubah | harapan=403 aktual=403
+PASS TC-21 | Petugas tidak boleh menugaskan | harapan=403 aktual=403
+PASS TC-22 | Admin menugaskan petugas | harapan=200 aktual=200
+PASS TC-23 | Petugas lain tidak boleh mengubah | harapan=403 aktual=403
+PASS TC-24 | Transisi tidak valid (diajukan→selesai) | harapan=422 aktual=422
+PASS TC-25 | Penolakan tanpa alasan | harapan=400 aktual=400
+PASS TC-26 | Transisi valid diajukan→diverifikasi | harapan=200 aktual=200
+PASS TC-27 | Transisi valid diverifikasi→diproses | harapan=200 aktual=200
+PASS TC-28 | Transisi valid diproses→selesai | harapan=200 aktual=200
+PASS TC-29 | Status akhir tidak dapat diubah | harapan=422 aktual=422
+PASS TC-30 | Riwayat status tercatat (4 entri) | harapan=4 aktual=4
+PASS TC-31 | Notifikasi perubahan status ke pelapor (3) | harapan=3 aktual=3
+PASS TC-32 | Pelapor mengirim tanggapan | harapan=201 aktual=201
+PASS TC-33 | Tanggapan kosong ditolak | harapan=400 aktual=400
+PASS TC-34 | Warga lain tidak boleh menanggapi | harapan=403 aktual=403
+PASS TC-35 | Pelacakan publik dengan kode tiket | harapan=200 aktual=200
+PASS TC-36 | Pelacakan publik tidak membocorkan data pelapor | harapan=0 aktual=0
+PASS TC-37 | Kode tiket tidak ada | harapan=404 aktual=404
+PASS TC-38 | Statistik untuk admin | harapan=200 aktual=200
+PASS TC-39 | Statistik ditolak untuk warga | harapan=403 aktual=403
+PASS TC-40 | Pencarian dengan payload SQL injection aman | harapan=200 aktual=200
+PASS TC-41 | Tabel tetap ada setelah payload injeksi | harapan=1 aktual=1
+PASS TC-42 | Admin menonaktifkan akun | harapan=200 aktual=200
+PASS TC-43 | Akun nonaktif tidak dapat login | harapan=401 aktual=401
+PASS TC-44 | Daftar pengguna ditolak untuk non-admin | harapan=403 aktual=403
+PASS TC-45 | Header nosniff pada lampiran | harapan=x-content-type-options: nosniff aktual=x-content-type-options: nosniff
+PASS TC-46 | Laporan CSV untuk admin | harapan=200 aktual=200
+PASS TC-47 | Laporan ditolak untuk warga | harapan=403 aktual=403
+PASS TC-48 | Laporan CSV memuat baris header | harapan=kode_tiket aktual=kode_tiket
+PASS TC-49 | Waktu respons daftar pengaduan < 1000 ms (9 ms) | harapan=ok aktual=ok
+RINGKASAN: PASS=49 FAIL=0
